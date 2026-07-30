@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pritha Arora — Product Designer</title>
+<meta name="description" content="Pritha Arora is a Product Designer crafting user-centered experiences across healthtech, e-commerce and AI platforms. Figma, wireframing, prototyping, design systems.">
+
+<!-- Prevent theme flash: set data-theme before CSS loads -->
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('pa-theme');
+    // Dark is the default; only honor an explicit saved preference.
+    var theme = saved || 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+<!-- Canvas dot grid (Figma-style) -->
+<div class="canvas-dots" aria-hidden="true"></div>
+
+<!-- Custom cursor: Figma-style pointer -->
+<div class="fig-cursor" aria-hidden="true">
+  <svg class="fig-cursor-arrow" width="22" height="22" viewBox="0 0 16 16" fill="none"><path d="M1 1l5.2 13 2-5.4 5.4-2L1 1Z" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" stroke-linejoin="round"/></svg>
+  <span class="fig-cursor-tag">PA</span>
+  <span class="fig-cursor-bubble"></span>
+</div>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <span class="preloader-mark">PA</span>
+    <div class="preloader-bar"><span id="preloaderFill"></span></div>
+  </div>
+</div>
+
+<div id="top"></div>
+
+<!-- ============ TOOLBAR (Figma-style) ============ -->
+<header class="toolbar" id="toolbar">
+  <div class="toolbar-left">
+    <button class="icon-btn" id="layersToggle" data-cursor="link" aria-label="Toggle layers panel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m2 12 10 5 10-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m2 17 10 5 10-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+    <a href="#top" class="toolbar-logo" data-cursor="link">
+      <span class="toolbar-logo-mark">PA</span>
+      <span class="toolbar-logo-text">Pritha Arora</span>
+    </a>
+  </div>
+
+  <div class="toolbar-center">
+    <div class="file-tab">
+      <span class="file-dot"></span>
+      <span class="file-name">Pritha_Arora — Product_Design_Portfolio<em>.fig</em></span>
+    </div>
+  </div>
+
+  <div class="toolbar-right">
+    <span class="zoom-indicator" id="zoomIndicator" title="Scroll to zoom the canvas">100%</span>
+    <button class="icon-btn theme-toggle" id="themeToggle" data-cursor="link" aria-label="Toggle light and dark mode">
+      <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+    <a class="btn btn-share" href="Pritha-Arora-Resume.pdf" download="Pritha-Arora-Resume.pdf" data-cursor="link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download Resume
+    </a>
+  </div>
+</header>
+
+<!-- ============ LAYERS SIDEBAR ============ -->
+<aside class="layers-panel" id="layersPanel">
+  <div class="layers-tabs">
+    <button class="lyr-tab active" data-tab="layers" data-cursor="link">Layers</button>
+    <button class="lyr-tab" data-tab="assets" data-cursor="link">Assets</button>
+    <span class="layers-count" id="layersCount">6</span>
+  </div>
+
+  <button class="layers-page" id="pageBtn" data-cursor="link" aria-expanded="true">
+    <svg class="page-caret" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4"/></svg>
+    <span class="page-dot"></span>
+    <span class="page-name">Portfolio — v3</span>
+    <span class="page-badge">Page 1</span>
+  </button>
+
+  <div class="layers-body" id="layersBody">
+
+  <nav class="layers-list">
+    <a href="#hero" class="layer-row" data-section="hero">
+      <span class="layer-caret spacer"></span>
+      <span class="layer-ico ico-frame"><svg viewBox="0 0 16 16" fill="none"><path d="M5.5 1v14M10.5 1v14M1 5.5h14M1 10.5h14"/></svg></span>
+      <span class="layer-name">Hero</span>
+      <span class="layer-dim">1440×900</span>
+      <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+    </a>
+
+    <div class="layer-group">
+      <a href="#work" class="layer-row is-group" data-section="work">
+        <span class="layer-caret open"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4"/></svg></span>
+        <span class="layer-ico ico-frame"><svg viewBox="0 0 16 16" fill="none"><path d="M5.5 1v14M10.5 1v14M1 5.5h14M1 10.5h14"/></svg></span>
+        <span class="layer-name">Work</span>
+        <span class="layer-dim">4 frames</span>
+        <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      </a>
+      <div class="layer-children">
+        <button class="layer-row layer-child" data-open-project="watchlist">
+          <span class="layer-caret spacer"></span>
+          <span class="layer-ico ico-comp"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2.2 13.8 8 8 13.8 2.2 8 8 2.2Z"/></svg></span>
+          <span class="layer-name">Smart Watchlist</span>
+          <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        </button>
+        <button class="layer-row layer-child" data-open-project="caresignal">
+          <span class="layer-caret spacer"></span>
+          <span class="layer-ico ico-comp"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2.2 13.8 8 8 13.8 2.2 8 8 2.2Z"/></svg></span>
+          <span class="layer-name">CareSignal</span>
+          <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        </button>
+        <button class="layer-row layer-child" data-open-project="dosage">
+          <span class="layer-caret spacer"></span>
+          <span class="layer-ico ico-comp"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2.2 13.8 8 8 13.8 2.2 8 8 2.2Z"/></svg></span>
+          <span class="layer-name">Dosage Dashboard</span>
+          <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        </button>
+        <button class="layer-row layer-child" data-open-project="reviews">
+          <span class="layer-caret spacer"></span>
+          <span class="layer-ico ico-comp"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2.2 13.8 8 8 13.8 2.2 8 8 2.2Z"/></svg></span>
+          <span class="layer-name">Review Analytics</span>
+          <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        </button>
+      </div>
+    </div>
+
+    <a href="#about" class="layer-row" data-section="about">
+      <span class="layer-caret spacer"></span>
+      <span class="layer-ico ico-frame"><svg viewBox="0 0 16 16" fill="none"><path d="M5.5 1v14M10.5 1v14M1 5.5h14M1 10.5h14"/></svg></span>
+      <span class="layer-name">About</span>
+      <span class="layer-dim">1440×1200</span>
+      <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+    </a>
+    <a href="#experience" class="layer-row" data-section="experience">
+      <span class="layer-caret spacer"></span>
+      <span class="layer-ico ico-frame"><svg viewBox="0 0 16 16" fill="none"><path d="M5.5 1v14M10.5 1v14M1 5.5h14M1 10.5h14"/></svg></span>
+      <span class="layer-name">Experience</span>
+      <span class="layer-dim">1440×860</span>
+      <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+    </a>
+    <a href="#contact" class="layer-row" data-section="contact">
+      <span class="layer-caret spacer"></span>
+      <span class="layer-ico ico-frame"><svg viewBox="0 0 16 16" fill="none"><path d="M5.5 1v14M10.5 1v14M1 5.5h14M1 10.5h14"/></svg></span>
+      <span class="layer-name">Contact</span>
+      <span class="layer-dim">1440×520</span>
+      <span class="layer-act"><svg class="i-eye" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><svg class="i-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+    </a>
+  </nav>
+
+  <!-- Assets tab content -->
+  <div class="assets-list" id="assetsList" hidden>
+    <div class="assets-group">
+      <div class="assets-head"><span>Color styles</span><em>6</em></div>
+      <div class="swatch-grid">
+        <button class="asset-swatch" data-cursor="link" data-hex="#FF5A36" style="--sw:#FF5A36"><i></i><span>accent / coral</span></button>
+        <button class="asset-swatch" data-cursor="link" data-hex="#3D8BFF" style="--sw:#3D8BFF"><i></i><span>data / blue</span></button>
+        <button class="asset-swatch" data-cursor="link" data-hex="#6C5CE7" style="--sw:#6C5CE7"><i></i><span>brand / violet</span></button>
+        <button class="asset-swatch" data-cursor="link" data-hex="#3DD6C8" style="--sw:#3DD6C8"><i></i><span>health / teal</span></button>
+        <button class="asset-swatch" data-cursor="link" data-hex="#FFD23D" style="--sw:#FFD23D"><i></i><span>signal / amber</span></button>
+        <button class="asset-swatch" data-cursor="link" data-hex="#12121A" style="--sw:#12121a"><i></i><span>canvas / ink</span></button>
+      </div>
+      <p class="assets-hint">Tap a swatch to copy its hex</p>
+    </div>
+
+    <div class="assets-group">
+      <div class="assets-head"><span>Text styles</span><em>3</em></div>
+      <div class="asset-type"><span class="at-prev" style="font-family:var(--serif)">Ag</span><span class="at-meta"><strong>Display · Fraunces</strong><em>Serif · 300–600</em></span></div>
+      <div class="asset-type"><span class="at-prev">Ag</span><span class="at-meta"><strong>Body · Inter</strong><em>Sans · 300–800</em></span></div>
+      <div class="asset-type"><span class="at-prev" style="font-family:var(--mono);font-size:15px">Ag</span><span class="at-meta"><strong>Mono · JetBrains</strong><em>Code · 400–500</em></span></div>
+    </div>
+
+    <div class="assets-group">
+      <div class="assets-head"><span>Components</span><em>6</em></div>
+      <div class="comp-grid">
+        <div class="asset-comp"><span class="ac-ico">◇</span>Button</div>
+        <div class="asset-comp"><span class="ac-ico">◇</span>Work Card</div>
+        <div class="asset-comp"><span class="ac-ico">◇</span>Tag</div>
+        <div class="asset-comp"><span class="ac-ico">◇</span>Stat Tile</div>
+        <div class="asset-comp"><span class="ac-ico">◇</span>Inspector</div>
+        <div class="asset-comp"><span class="ac-ico">◇</span>Timeline</div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /.layers-body -->
+
+  <div class="layers-resume">
+    <a href="Pritha-Arora-Resume.pdf" download="Pritha-Arora-Resume.pdf" class="btn-resume" data-cursor="link">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download Resume
+    </a>
+  </div>
+  <div class="layers-foot">
+    <span class="dot-live"></span> Open to work · New York, NY
+  </div>
+</aside>
+<div class="layers-scrim" id="layersScrim"></div>
+
+<div class="workspace-main">
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <span class="frame-tag">Frame · Hero</span>
+    <div class="hero-bg">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+    </div>
+
+    <div class="hero-inner reveal-parent">
+      <div class="hero-photo reveal" data-cursor="link" id="heroPhoto">
+        <div class="hero-photo-frame">
+          <img src="pritha-photo.jpg" alt="Pritha Arora">
+        </div>
+        <span class="hero-photo-emoji">👋</span>
+      </div>
+
+      <p class="eyebrow reveal"><span class="dot-live"></span>Open to Full-time &amp; Freelance — New York, NY</p>
+
+      <h1 class="hero-title">
+        <span class="reveal-line"><span class="reveal">Hi, I'm Pritha —</span></span>
+        <span class="reveal-line"><span class="reveal">I design products</span></span>
+        <span class="reveal-line"><span class="reveal">people <em>actually</em> enjoy</span></span>
+        <span class="reveal-line"><span class="reveal">using.</span></span>
+      </h1>
+
+      <p class="hero-sub reveal">Product Designer turning fuzzy problems into wireframes, interactive prototypes &amp; shipped interfaces — across healthtech, e-commerce &amp; AI platforms.</p>
+
+      <div class="hero-cta reveal">
+        <a href="#work" class="btn btn-primary" data-cursor="link"><span>View My Work</span><i class="arrow"></i></a>
+        <a href="#contact" class="btn btn-outline" data-cursor="link">Let's Talk</a>
+      </div>
+    </div>
+
+    <!-- floating stat cards -->
+    <div class="floaters" aria-hidden="true">
+      <div class="float-card fc-1">
+        <span class="fc-num" data-count="500">0</span><span class="fc-suffix">+</span>
+        <span class="fc-label">Healthcare providers using shipped dashboards</span>
+      </div>
+      <div class="float-card fc-2">
+        <span class="fc-num" data-count="60">0</span><span class="fc-suffix">%</span>
+        <span class="fc-label">Faster content discovery via redesigned UX</span>
+      </div>
+      <div class="float-card fc-3">
+        <span class="fc-tool">Figma</span>
+      </div>
+    </div>
+
+    <a href="#work" class="scroll-cue" data-cursor="link"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Figma</span><span>◆</span><span>Wireframing</span><span>◆</span><span>Prototyping</span><span>◆</span><span>Design Systems</span><span>◆</span><span>User Research</span><span>◆</span><span>Usability Testing</span><span>◆</span><span>Interaction Design</span><span>◆</span>
+        <span>Figma</span><span>◆</span><span>Wireframing</span><span>◆</span><span>Prototyping</span><span>◆</span><span>Design Systems</span><span>◆</span><span>User Research</span><span>◆</span><span>Usability Testing</span><span>◆</span><span>Interaction Design</span><span>◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <span class="frame-tag">Frame · Work — 4 sub-frames</span>
+    <div class="section-head reveal-parent">
+      <p class="eyebrow reveal">Selected Work</p>
+      <h2 class="section-title reveal">Design in action</h2>
+      <p class="section-sub reveal">A few products where research, wireframes &amp; Figma prototypes turned into measurable outcomes.</p>
+    </div>
+
+    <div class="work-grid reveal-parent">
+
+      <article class="work-card reveal" data-project="watchlist" style="--card-a:#FF7A50; --card-b:#FF3D68;">
+        <button class="work-card-open" data-cursor="view">
+          <div class="work-card-cover">
+            <div class="cover-ruler-top"></div>
+            <div class="cover-ruler-left"></div>
+            <div class="mock-cursor"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1l5.2 13 2-5.4 5.4-2L1 1Z"/></svg><span>PA</span></div>
+            <div class="mock mock-app">
+              <div class="ui ui-stream">
+                <div class="ui-hero"><span class="ui-hero-tag">Featured</span><span class="ui-play"></span></div>
+                <div class="ui-rowlabel">Recommended for you</div>
+                <div class="ui-thumbs"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="mock-select"><span class="frame-label">Smart Watchlist</span><span class="handle nw"></span><span class="handle ne"></span><span class="handle sw"></span><span class="handle se"></span></div>
+            <span class="zoom-chip">142%</span>
+            <div class="click-ping" style="top:34%; left:64%;"><i class="ping-ring"></i><i class="ping-dot"></i></div>
+          </div>
+          <div class="work-card-body">
+            <div class="tag-row">
+              <span class="tag">Consumer App</span>
+              <span class="tag">Product Discovery</span>
+              <span class="tag">UX Design</span>
+            </div>
+            <h3>85% engagement lift through AI-inspired content discovery</h3>
+            <p>Wireframed &amp; prototyped a Netflix-style discovery flow for a 10,000+ title catalog — shipped in Figma → React.js.</p>
+            <span class="work-card-cta">View case study <i class="arrow"></i></span>
+          </div>
+        </button>
+      </article>
+
+      <article class="work-card reveal" data-project="caresignal" style="--card-a:#3DD6C8; --card-b:#3D8BFF;">
+        <button class="work-card-open" data-cursor="view">
+          <div class="work-card-cover">
+            <div class="cover-ruler-top"></div>
+            <div class="cover-ruler-left"></div>
+            <div class="mock-cursor"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1l5.2 13 2-5.4 5.4-2L1 1Z"/></svg><span>PA</span></div>
+            <div class="mock mock-dash">
+              <div class="ui ui-dash">
+                <div class="ui-rail"><i></i><i></i><i></i><i></i></div>
+                <div class="ui-main">
+                  <div class="ui-tiles"><span></span><span></span><span></span></div>
+                  <div class="ui-chart">
+                    <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                      <path class="area" d="M0,32 L14,24 L28,28 L42,14 L58,20 L72,9 L86,15 L100,6 L100,40 L0,40 Z"/>
+                      <path class="line" d="M0,32 L14,24 L28,28 L42,14 L58,20 L72,9 L86,15 L100,6"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-select"><span class="frame-label">CareSignal</span><span class="handle nw"></span><span class="handle ne"></span><span class="handle sw"></span><span class="handle se"></span></div>
+            <span class="zoom-chip">88%</span>
+            <div class="click-ping" style="top:57%; left:76%;"><i class="ping-ring"></i><i class="ping-dot"></i></div>
+          </div>
+          <div class="work-card-body">
+            <div class="tag-row">
+              <span class="tag">HealthTech</span>
+              <span class="tag">Data Visualization</span>
+              <span class="tag">Prototyping</span>
+            </div>
+            <h3>+9.35 pts patient adherence via behavior-driven design</h3>
+            <p>Designed the UX for a predictive HCP &amp; patient engagement dashboard, from wireframe to a validated, A/B-tested nudge flow.</p>
+            <span class="work-card-cta">View case study <i class="arrow"></i></span>
+          </div>
+        </button>
+      </article>
+
+      <article class="work-card reveal" data-project="dosage" style="--card-a:#B69CFF; --card-b:#6C5CE7;">
+        <button class="work-card-open" data-cursor="view">
+          <div class="work-card-cover">
+            <div class="cover-ruler-top"></div>
+            <div class="cover-ruler-left"></div>
+            <div class="mock-cursor"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1l5.2 13 2-5.4 5.4-2L1 1Z"/></svg><span>PA</span></div>
+            <div class="mock mock-mobile">
+              <div class="ui ui-mobile">
+                <div class="phone">
+                  <div class="phone-notch"></div>
+                  <div class="phone-ring">
+                    <svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9"/><circle class="prog" cx="18" cy="18" r="15.9"/></svg>
+                    <span>82%</span>
+                  </div>
+                  <div class="phone-list"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-select"><span class="frame-label">Dosage Dashboard</span><span class="handle nw"></span><span class="handle ne"></span><span class="handle sw"></span><span class="handle se"></span></div>
+            <span class="zoom-chip">116%</span>
+            <div class="click-ping" style="top:47%; left:50%;"><i class="ping-ring"></i><i class="ping-dot"></i></div>
+          </div>
+          <div class="work-card-body">
+            <div class="tag-row">
+              <span class="tag">HealthTech</span>
+              <span class="tag">Enterprise</span>
+              <span class="tag">Design Systems</span>
+            </div>
+            <h3>From Figma to production: real-time tracking for 500+ providers</h3>
+            <p>Wireframed core workflows &amp; built interactive click-through prototypes translated into a shipped React.js dosage dashboard.</p>
+            <span class="work-card-cta">View case study <i class="arrow"></i></span>
+          </div>
+        </button>
+      </article>
+
+      <article class="work-card reveal" data-project="reviews" style="--card-a:#FFD23D; --card-b:#FF8C3D;">
+        <button class="work-card-open" data-cursor="view">
+          <div class="work-card-cover">
+            <div class="cover-ruler-top"></div>
+            <div class="cover-ruler-left"></div>
+            <div class="mock-cursor"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1l5.2 13 2-5.4 5.4-2L1 1Z"/></svg><span>PA</span></div>
+            <div class="mock mock-tableau">
+              <div class="ui ui-analytics">
+                <div class="ui-kpi"><strong>4.6</strong><span class="ui-stars">★★★★★</span></div>
+                <div class="ui-bars"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:82%"></i><i style="--h:56%"></i><i style="--h:94%"></i></div>
+              </div>
+            </div>
+            <div class="mock-select"><span class="frame-label">Review Analytics</span><span class="handle nw"></span><span class="handle ne"></span><span class="handle sw"></span><span class="handle se"></span></div>
+            <span class="zoom-chip">97%</span>
+            <div class="click-ping" style="top:50%; left:50%;"><i class="ping-ring"></i><i class="ping-dot"></i></div>
+          </div>
+          <div class="work-card-body">
+            <div class="tag-row">
+              <span class="tag">E-commerce</span>
+              <span class="tag">Data Storytelling</span>
+              <span class="tag">Dashboard UX</span>
+            </div>
+            <h3>Turning 23,000+ reviews into an at-a-glance decision tool</h3>
+            <p>Designed an interactive dashboard interface applying visual hierarchy to highlight “Hidden Gem” products for marketing teams.</p>
+            <span class="work-card-cta">View case study <i class="arrow"></i></span>
+          </div>
+        </button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <span class="frame-tag">Frame · About</span>
+    <div class="about-grid reveal-parent">
+      <div class="about-visual reveal">
+        <div class="about-frame">
+          <div class="about-photo"><img src="pritha-photo.jpg" alt="Pritha Arora"></div>
+          <div class="about-badge ab-1">✎</div>
+          <div class="about-badge ab-2">◆</div>
+          <div class="about-badge ab-3">Figma</div>
+          <div class="about-badge ab-4">●</div>
+        </div>
+
+        <div class="inspector-panel">
+          <div class="inspector-head"><span>Inspector</span><i>⚙</i></div>
+          <div class="inspector-row"><span>Layer</span><strong>Pritha Arora</strong></div>
+          <div class="inspector-row"><span>Type</span><strong>Product Designer</strong></div>
+          <div class="inspector-row"><span>Fill</span><strong class="swatch-row"><i class="swatch"></i>#FF5A36</strong></div>
+          <div class="inspector-row"><span>Radius</span><strong>12</strong></div>
+          <div class="inspector-row"><span>Effect</span><strong>Drop Shadow</strong></div>
+          <div class="inspector-row"><span>Status</span><strong class="status-live"><i class="dot-live"></i>Open to work</strong></div>
+        </div>
+      </div>
+
+      <div class="about-content reveal-parent">
+        <p class="eyebrow reveal">About Me</p>
+        <h2 class="section-title reveal">Pritha Arora — Product Designer, open to work</h2>
+        <p class="about-p reveal">Hi, I'm Pritha, a Product Designer who solves business problems through strategic UX. I translate research &amp; requirements into wireframes, interactive Figma prototypes &amp; polished high-fidelity UI — shipped to 500+ healthcare providers and thousands of everyday users.</p>
+        <p class="about-p reveal">I believe great design balances what users need with what the business can measure — whether that's a 60% jump in content discoverability or a 9-point lift in patient adherence. Currently pursuing an M.S. in Computer Science (Product Management concentration) at Pace University, New York.</p>
+
+        <div class="about-facts reveal">
+          <div><span>Based in</span><strong>New York, NY</strong></div>
+          <div><span>Education</span><strong>M.S. CS, Pace University</strong></div>
+          <div><span>Focus</span><strong>UX/UI · Design Systems · Prototyping</strong></div>
+        </div>
+
+        <div class="about-cta reveal">
+          <a href="#contact" class="btn btn-primary" data-cursor="link"><span>Let's Talk</span><i class="arrow"></i></a>
+          <a href="https://www.linkedin.com/in/arorapritha/" target="_blank" rel="noopener" class="btn btn-ghost" data-cursor="link">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <span class="frame-tag">Frame · Experience</span>
+    <div class="section-head reveal-parent">
+      <p class="eyebrow reveal">Career So Far</p>
+      <h2 class="section-title reveal">Experience &amp; credentials</h2>
+    </div>
+
+    <div class="experience-grid">
+      <div class="timeline reveal-parent">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Aug 2024 — Jul 2025</div>
+          <div class="timeline-content">
+            <h3>Associate Software Consultant <span>· Cloud Rank Pvt Ltd</span></h3>
+            <p>Designed high-fidelity Figma prototypes for two live healthtech dashboards — wireframing workflows, building click-through prototypes &amp; partnering with engineering through to a shipped React.js build used by 500+ providers &amp; 200+ medical reps.</p>
+            <div class="tag-row"><span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">React.js</span></div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Dec 2022 — Dec 2023</div>
+          <div class="timeline-content">
+            <h3>Data Analyst Intern <span>· Aarna Overseas</span></h3>
+            <p>Designed interactive Tableau dashboards &amp; visualizations — inventory heatmaps, sales-quintile views &amp; predictive reorder models — used daily by procurement, sales &amp; supply chain teams.</p>
+            <div class="tag-row"><span class="tag">Tableau</span><span class="tag">Data Visualization</span><span class="tag">Dashboard UX</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-side reveal-parent">
+        <div class="stat-card reveal">
+          <div class="stat-row"><strong>2</strong><span>Roles across data &amp; product design</span></div>
+          <div class="stat-row"><strong>500+</strong><span>Healthcare providers reached</span></div>
+          <div class="stat-row"><strong>95%+</strong><span>Data accuracy maintained</span></div>
+          <div class="stat-row"><strong>25%</strong><span>Faster time-to-market delivered</span></div>
+        </div>
+
+        <div class="cert-list reveal">
+          <div class="cert-card">
+            <span class="cert-icon">🏅</span>
+            <div><strong>BCG</strong><p>Strategy Consulting Job Simulation · Forage</p></div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-icon">🏅</span>
+            <div><strong>Siemens Mobility</strong><p>Project Manager Job Simulation · Forage</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <span class="frame-tag">Frame · Contact</span>
+    <div class="contact-inner reveal-parent">
+      <p class="eyebrow reveal">Get In Touch</p>
+      <h2 class="contact-title reveal">Let's build something<br> people <em>love</em>.</h2>
+      <a href="mailto:pritha.arora@pace.edu" class="contact-email reveal" data-cursor="link">pritha.arora@pace.edu</a>
+      <div class="contact-links reveal">
+        <a href="https://www.linkedin.com/in/arorapritha/" target="_blank" rel="noopener" data-cursor="link">LinkedIn</a>
+        <a href="https://github.com/arorapritha" target="_blank" rel="noopener" data-cursor="link">GitHub</a>
+        <a href="mailto:pritha.arora@pace.edu" data-cursor="link">Email</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© <span id="year"></span> Pritha Arora. Designed &amp; built with intention.</span>
+  <a href="#top" data-cursor="link">Back to top ↑</a>
+</footer>
+</div><!-- /.workspace-main -->
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose" data-cursor="link" aria-label="Close">✕</button>
+    <div class="modal-scroll" id="modalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
