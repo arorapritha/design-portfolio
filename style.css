@@ -205,7 +205,8 @@ img { max-width: 100%; display: block; }
   .file-tab { padding: 8px; }
 }
 @media (max-width: 640px) {
-  .btn-share { display: none; }
+  /* Scoped selector so it beats the later `.btn { display: inline-flex }` rule */
+  .toolbar-right .btn-share { display: none; }
   .zoom-indicator { display: none; }
 }
 
@@ -217,7 +218,10 @@ img { max-width: 100%; display: block; }
   background: var(--surface); border-right: 1px solid var(--border);
   display: flex; flex-direction: column;
   transform: translateX(-100%); transition: transform .45s var(--ease), background-color .5s, border-color .5s;
+  max-width: 86vw;
 }
+/* Mobile / tablet drawer: slide the off-canvas panel into view when toggled */
+.layers-panel.open { transform: translateX(0); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
 /* Figma-style tabs */
 .layers-tabs {
   display: flex; align-items: center; gap: 4px; padding: 8px 10px 0;
@@ -487,6 +491,15 @@ main section { padding: 120px 8vw 100px; position: relative; }
 .hero-title .reveal-line { padding-bottom: .14em; margin-bottom: -.14em; }
 .hero-sub { font-size: clamp(16px, 1.6vw, 20px); color: var(--ink-dim); max-width: 520px; margin-bottom: 40px; }
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* Phone: the clamp() floor (40px) is too wide for narrow screens, so long
+   hero lines clip off the right edge. Scale type down and let text wrap. */
+@media (max-width: 560px) {
+  .hero-title { font-size: clamp(29px, 8.6vw, 44px); }
+  .hero-sub { max-width: 100%; }
+  .eyebrow { flex-wrap: wrap; letter-spacing: .05em; }
+  .hero .eyebrow { font-size: 12px; }
+}
 
 .floaters { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .float-card {

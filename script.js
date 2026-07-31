@@ -89,11 +89,26 @@
   }
 
   layersToggle.addEventListener("click", () => {
-    layersPanel.classList.toggle("open");
-    layersScrim.classList.toggle("show");
-    document.body.classList.toggle("sidebar-collapsed");
+    if (window.innerWidth >= 1100) {
+      // Desktop: panel is docked — toggle collapses / re-docks it.
+      document.body.classList.toggle("sidebar-collapsed");
+    } else {
+      // Mobile / tablet: panel is an off-canvas drawer with a scrim.
+      const isOpen = layersPanel.classList.toggle("open");
+      layersScrim.classList.toggle("show", isOpen);
+    }
   });
   layersScrim.addEventListener("click", closeMobilePanel);
+
+  // Close the drawer when leaving mobile width so it can't get stuck open.
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1100) closeMobilePanel();
+  });
+
+  // Esc closes the mobile drawer too.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMobilePanel();
+  });
 
   document.querySelectorAll(".layer-row[href]").forEach((a) => {
     a.addEventListener("click", () => {
